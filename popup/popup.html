@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Phoenix Focus</title>
+  <script src="dark-init.js"></script>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-wrapper">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="header-top">
+        <span class="brand-name">Phoenix Focus</span>
+        <div class="header-actions">
+          <span class="sync-dot" id="sync-dot" title="File sync status"></span>
+          <button class="icon-btn-sm" id="btn-settings" title="Settings">⚙</button>
+        </div>
+      </div>
+      <div class="score-section">
+        <div class="date-display" id="today-date">—</div>
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle class="ring-track" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="50"
+                    stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+            <text class="ring-label" x="60" y="56" text-anchor="middle" id="ring-score">--</text>
+            <text class="ring-sublabel" x="60" y="72" text-anchor="middle">/ 100</text>
+          </svg>
+        </div>
+        <div class="target-row" id="target-row" style="display:none">
+          <span class="target-badge" id="target-badge"></span>
+        </div>
+        <div class="achievement-strip" id="achievement-strip" style="display:none"></div>
+      </div>
+    </header>
+
+    <!-- Habit list -->
+    <main class="habit-list" id="habit-list">
+      <div class="loading-state" id="loading-state">Loading...</div>
+      <div class="empty-state hidden" id="empty-state">
+        <p>No habits yet.</p>
+        <button class="btn-link" id="btn-go-settings">Open Settings to add habits →</button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <button class="footer-btn" id="btn-dashboard">📊 Dashboard</button>
+    </footer>
+  </div>
+
+  <script src="../shared/utils.js"></script>
+  <script src="../shared/db.js"></script>
+  <script src="../shared/scoring.js"></script>
+  <script src="../shared/analytics.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

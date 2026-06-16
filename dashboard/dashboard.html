@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phoenix Focus — Dashboard</title>
+  <script src="dark-init.js"></script>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="page-container">
+    <header class="page-header">
+      <div class="header-brand">
+        <span class="brand-icon">⚡</span>
+        <h1>Phoenix Focus</h1>
+      </div>
+      <div class="header-nav">
+        <button class="tab-btn active" data-tab="daily">Daily</button>
+        <button class="tab-btn" data-tab="weekly">Weekly</button>
+        <button class="tab-btn" data-tab="monthly">Monthly</button>
+        <button class="tab-btn" data-tab="habits">Habits</button>
+        <button class="tab-btn" data-tab="heatmap">Heatmap</button>
+      </div>
+    </header>
+
+    <!-- Daily Panel -->
+    <section class="tab-panel" id="panel-daily">
+      <div class="stats-grid" id="daily-stats-grid">
+        <div class="stat-card" id="daily-score-card">
+          <div class="stat-label">Today's Score</div>
+          <div class="stat-value" id="daily-score-val">--</div>
+          <div class="stat-sub" id="daily-score-sub"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Daily Target</div>
+          <div class="stat-value" id="daily-target-val">--</div>
+          <div class="stat-sub" id="daily-target-sub"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Habits Completed</div>
+          <div class="stat-value" id="daily-completed-val">--</div>
+          <div class="stat-sub" id="daily-completed-sub"></div>
+        </div>
+      </div>
+
+      <div id="daily-achievements" class="section-card achievement-section" style="display:none; padding: 14px 20px;"></div>
+
+      <div class="section-card">
+        <h3 class="card-title">Habit Contributions</h3>
+        <div id="contribution-list" class="contribution-list">
+          <div class="empty-msg">Loading...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Panel -->
+    <section class="tab-panel hidden" id="panel-weekly">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Weekly Average</div>
+          <div class="stat-value" id="weekly-avg">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Weekly Target</div>
+          <div class="stat-value" id="weekly-target-val">--</div>
+          <div class="stat-sub" id="weekly-target-sub"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Best Day</div>
+          <div class="stat-value" id="weekly-best">--</div>
+        </div>
+      </div>
+      <div class="section-card">
+        <h3 class="card-title">This Week</h3>
+        <div class="chart-wrap">
+          <canvas id="weekly-chart"></canvas>
+        </div>
+      </div>
+      <div class="week-nav">
+        <button class="btn btn-secondary" id="btn-prev-week">← Prev</button>
+        <span id="week-label" class="week-label"></span>
+        <button class="btn btn-secondary" id="btn-next-week">Next →</button>
+      </div>
+    </section>
+
+    <!-- Monthly Panel -->
+    <section class="tab-panel hidden" id="panel-monthly">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Monthly Average</div>
+          <div class="stat-value" id="monthly-avg">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Days Tracked</div>
+          <div class="stat-value" id="monthly-days">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Best Day</div>
+          <div class="stat-value" id="monthly-best">--</div>
+        </div>
+      </div>
+      <div class="section-card">
+        <h3 class="card-title">Monthly Heatmap</h3>
+        <div class="month-nav">
+          <button class="btn btn-secondary btn-sm" id="btn-prev-month">← Prev</button>
+          <span id="month-label" class="month-label"></span>
+          <button class="btn btn-secondary btn-sm" id="btn-next-month">Next →</button>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <div class="heat-legend">
+          <span class="legend-label">Less</span>
+          <span class="cal-cell heat-0 legend-cell"></span>
+          <span class="cal-cell heat-1 legend-cell"></span>
+          <span class="cal-cell heat-2 legend-cell"></span>
+          <span class="cal-cell heat-3 legend-cell"></span>
+          <span class="cal-cell heat-4 legend-cell"></span>
+          <span class="cal-cell heat-5 legend-cell"></span>
+          <span class="legend-label">More</span>
+        </div>
+      </div>
+      <div class="section-card">
+        <h3 class="card-title">Score Trend</h3>
+        <div class="chart-wrap">
+          <canvas id="monthly-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heatmap Panel -->
+    <section class="tab-panel hidden" id="panel-heatmap">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Days Tracked (365d)</div>
+          <div class="stat-value" id="yearly-days-val">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Yearly Average</div>
+          <div class="stat-value" id="yearly-avg-val">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Best Month</div>
+          <div class="stat-value" id="yearly-best-val" style="font-size:20px">--</div>
+          <div class="stat-sub" id="yearly-best-sub"></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3 class="card-title">Achievements</h3>
+        <div id="heatmap-achievements"></div>
+      </div>
+
+      <div class="section-card">
+        <h3 class="card-title">Daily Score — Last 365 Days</h3>
+        <div id="year-heatmap"></div>
+        <div class="heat-legend" style="margin-top: 12px;">
+          <span class="legend-label">Less</span>
+          <span class="cal-cell heat-0 legend-cell"></span>
+          <span class="cal-cell heat-1 legend-cell"></span>
+          <span class="cal-cell heat-2 legend-cell"></span>
+          <span class="cal-cell heat-3 legend-cell"></span>
+          <span class="cal-cell heat-4 legend-cell"></span>
+          <span class="cal-cell heat-5 legend-cell"></span>
+          <span class="legend-label">More</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habits Panel -->
+    <section class="tab-panel hidden" id="panel-habits">
+      <div class="section-card">
+        <h3 class="card-title">Habit Analytics (Last 30 days)</h3>
+        <div class="table-wrap">
+          <table class="habits-table" id="habits-table">
+            <thead>
+              <tr>
+                <th>Habit</th>
+                <th>Type</th>
+                <th>Streak</th>
+                <th>Completion</th>
+                <th>Avg Score</th>
+                <th>Correlation</th>
+              </tr>
+            </thead>
+            <tbody id="habits-table-body">
+              <tr><td colspan="6" class="empty-msg">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../shared/utils.js"></script>
+  <script src="../shared/db.js"></script>
+  <script src="../shared/scoring.js"></script>
+  <script src="../shared/analytics.js"></script>
+  <script src="../libs/chart.min.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

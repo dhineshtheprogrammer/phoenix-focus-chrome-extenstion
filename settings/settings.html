@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phoenix Focus — Settings</title>
+  <script src="dark-init.js"></script>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="page-container">
+    <header class="page-header">
+      <div class="header-brand">
+        <span class="brand-icon">⚡</span>
+        <h1>Phoenix Focus</h1>
+      </div>
+      <span class="header-subtitle">Settings</span>
+    </header>
+
+    <!-- Data File Section -->
+    <section class="settings-section" id="section-data">
+      <h2 class="section-title">Data File</h2>
+      <p class="section-desc">Your habits and logs are stored in a local JSON file. Choose a file location to enable automatic saving.</p>
+      <div class="file-actions">
+        <button class="btn btn-primary" id="btn-choose-file">Choose JSON File</button>
+        <button class="btn btn-secondary" id="btn-sync-now" disabled>Sync Now</button>
+        <button class="btn btn-secondary" id="btn-load-file" disabled>Load from File</button>
+        <button class="btn btn-secondary" id="btn-export-csv">Export CSV</button>
+      </div>
+      <div class="file-status" id="file-status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">No file selected</span>
+      </div>
+      <div class="last-sync" id="last-sync-row" style="display:none">
+        Last synced: <strong id="last-sync-time">—</strong>
+      </div>
+    </section>
+
+    <!-- Targets Section -->
+    <section class="settings-section" id="section-targets">
+      <h2 class="section-title">Score Targets</h2>
+      <div class="form-row">
+        <label class="form-label">Daily Target</label>
+        <div class="slider-group">
+          <input type="range" id="daily-target" min="0" max="100" step="5" value="70">
+          <span class="slider-value" id="daily-target-val">70</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Weekly Target</label>
+        <input type="number" id="weekly-target" class="form-input short-input" min="0" max="700" step="10" value="490">
+      </div>
+      <button class="btn btn-primary" id="btn-save-targets">Save Targets</button>
+    </section>
+
+    <!-- Habits Section -->
+    <section class="settings-section" id="section-habits">
+      <div class="section-header-row">
+        <h2 class="section-title">Habits</h2>
+        <button class="btn btn-primary" id="btn-add-habit">+ Add Habit</button>
+      </div>
+      <div class="habit-list" id="habit-list">
+        <div class="empty-state" id="empty-habits">
+          No habits yet. Add your first habit to get started.
+        </div>
+      </div>
+    </section>
+
+    <!-- Appearance Section -->
+    <section class="settings-section" id="section-appearance">
+      <h2 class="section-title">Appearance</h2>
+      <div class="form-row">
+        <label class="form-label">Dark Mode</label>
+        <label class="toggle-switch">
+          <input type="checkbox" id="dark-mode-toggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Timezone</label>
+        <select id="timezone-select" class="form-select">
+          <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+          <option value="America/New_York">America/New_York (EST)</option>
+          <option value="America/Los_Angeles">America/Los_Angeles (PST)</option>
+          <option value="Europe/London">Europe/London (GMT)</option>
+          <option value="Europe/Berlin">Europe/Berlin (CET)</option>
+          <option value="Asia/Tokyo">Asia/Tokyo (JST)</option>
+          <option value="Asia/Singapore">Asia/Singapore (SGT)</option>
+          <option value="Australia/Sydney">Australia/Sydney (AEST)</option>
+          <option value="UTC">UTC</option>
+        </select>
+      </div>
+    </section>
+  </div>
+
+  <!-- Habit Editor Modal -->
+  <div class="modal-overlay hidden" id="habit-modal-overlay">
+    <div class="modal" id="habit-modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Habit</h3>
+        <button class="modal-close" id="btn-modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label class="form-label required">Habit Name</label>
+          <input type="text" id="habit-name" class="form-input" placeholder="e.g. Morning Exercise" maxlength="60">
+        </div>
+        <div class="form-row">
+          <label class="form-label required">Type</label>
+          <div class="type-selector" id="type-selector">
+            <button class="type-btn active" data-type="binary">Binary</button>
+            <button class="type-btn" data-type="multilevel">Multi-Level</button>
+            <button class="type-btn" data-type="numeric">Numeric</button>
+          </div>
+        </div>
+        <div class="form-row-group">
+          <div class="form-row">
+            <label class="form-label required">Weight</label>
+            <input type="number" id="habit-weight" class="form-input short-input" min="1" max="100" value="5">
+            <span class="form-hint">Importance relative to other habits</span>
+          </div>
+          <div class="form-row">
+            <label class="form-label required">Max Score</label>
+            <input type="number" id="habit-maxscore" class="form-input short-input" min="1" max="1000" value="10">
+            <span class="form-hint">Points when fully completed</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Impact</label>
+          <div class="impact-selector">
+            <label class="radio-option">
+              <input type="radio" name="impact" value="positive" checked> Positive
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="impact" value="negative"> Negative
+            </label>
+          </div>
+        </div>
+
+        <!-- Binary config: no extra fields needed -->
+        <div id="binary-config" class="type-config">
+          <p class="config-info">Binary habits are either done (Max Score) or not done (0).</p>
+        </div>
+
+        <!-- Multi-level config -->
+        <div id="multilevel-config" class="type-config hidden">
+          <div class="form-row">
+            <label class="form-label">Score Distribution</label>
+            <select id="distribution-method" class="form-select">
+              <option value="equal">Equal</option>
+              <option value="fibonacci">Fibonacci</option>
+              <option value="linear">Linear</option>
+              <option value="manual">Manual</option>
+            </select>
+          </div>
+          <div class="levels-container">
+            <div class="levels-header">
+              <span>Levels</span>
+              <button class="btn btn-sm" id="btn-add-level">+ Add Level</button>
+            </div>
+            <div id="levels-list" class="levels-list">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Numeric config -->
+        <div id="numeric-config" class="type-config hidden">
+          <div class="form-row">
+            <label class="form-label">Unit Label</label>
+            <input type="text" id="numeric-unit" class="form-input short-input" placeholder="e.g. sets, pages, mins" maxlength="20">
+          </div>
+          <div class="form-row-group">
+            <div class="form-row">
+              <label class="form-label">Min Value</label>
+              <input type="number" id="numeric-min" class="form-input short-input" value="0" min="0">
+            </div>
+            <div class="form-row">
+              <label class="form-label">Max Value</label>
+              <input type="number" id="numeric-max" class="form-input short-input" value="10" min="1">
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Scoring Curve</label>
+            <select id="numeric-curve" class="form-select">
+              <option value="linear">Linear — equal points per unit</option>
+              <option value="log">Logarithmic — diminishing returns</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btn-cancel-habit">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-habit">Save Habit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="../shared/utils.js"></script>
+  <script src="../shared/db.js"></script>
+  <script src="../shared/scoring.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
